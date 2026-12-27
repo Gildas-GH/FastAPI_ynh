@@ -36,7 +36,9 @@ myynh_setup_python_venv
 ynh_script_progression "Updating $app's configuration files..."
 
 ynh_config_add --template="gunicorn.conf.py" --destination="$install_dir/gunicorn.conf.py"
-ynh_config_add --template="__init__.py" --destination="$data_dir/FastAPIAppFolder/__init__.py"
+if [ ! -e "$data_dir/FastAPIAppFolder/__init__.py" ]; then
+    ynh_config_add --template="__init__.py" --destination="$data_dir/FastAPIAppFolder/__init__.py"
+fi
 
 chown -R "$app:" "$data_dir"
 
